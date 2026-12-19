@@ -714,7 +714,6 @@ p.sub{font-size:13px;color:#555;margin:0;}
 <script>
 var places=[
 {g:"tour",n:"Bryggen",d:"UNESCO-Holzhausviertel",lat:60.3976,lon:5.3245,url:"https://www.openstreetmap.org/?mlat=60.3976&mlon=5.3245#map=17/60.3976/5.3245"},
-{g:"tour",n:"3-Kroneren",d:"Hotdog-Legende, Kong Oscars gate 3",lat:60.3967,lon:5.3229,url:"https://trekroneren.com/no"},
 {g:"tour",n:"Fløyen / Fløibanen",d:"Stadtbahn + Wanderweg oben",lat:60.3980,lon:5.3250,url:"https://www.openstreetmap.org/?mlat=60.3980&mlon=5.3250#map=16/60.3980/5.3250"},
 {g:"tour",n:"Nordnes Sjøbad",d:"beheiztes Meerwasserbad",lat:60.4017,lon:5.3019,url:"https://www.openstreetmap.org/?mlat=60.4017&mlon=5.3019#map=17/60.4017/5.3019"},
 {g:"tour",n:"Herdla",d:"Vogelreservat + Küstenfort, 50 Min mit dem Auto",lat:60.5775,lon:4.9420,url:"https://en.visitbergen.com/things-to-do/tours/day-trips-by-car/roadtrip-from-bergen-to-herdla"},
@@ -744,11 +743,13 @@ var switched=false;
 osmDe.on('tileerror',function(){if(!switched){switched=true;map.removeLayer(osmDe);fallback.addTo(map);}});
 osmDe.addTo(map);
 var lists={tour:document.getElementById('list-tour'),food:document.getElementById('list-food'),night:document.getElementById('list-night')};
-places.forEach(function(p){
+var markers=[];
+places.forEach(function(p,i){
  var m=L.circleMarker([p.lat,p.lon],{radius:8,color:'#fff',weight:2,fillColor:colors[p.g],fillOpacity:1}).addTo(map);
  m.bindPopup('<b>'+p.n+'</b><br>'+p.d+'<br><a href="'+p.url+'" target="_blank">mehr Info</a>');
+ markers[i]=m;
  var a=document.createElement('div');
- a.innerHTML='· <a href="#" onclick="event.preventDefault();map.setView(['+p.lat+','+p.lon+'],15);">'+p.n+'</a> <span style="color:#777">'+p.d+'</span>';
+ a.innerHTML='· <a href="#" onclick="event.preventDefault();map.setView(['+p.lat+','+p.lon+'],15);markers['+i+'].openPopup();">'+p.n+'</a> <span style="color:#777">'+p.d+'</span>';
  lists[p.g].appendChild(a);
 });
 </script>
