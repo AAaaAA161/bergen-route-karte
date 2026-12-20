@@ -751,7 +751,7 @@ var lists={tour:document.getElementById('list-tour'),food:document.getElementByI
 var markers=[];
 places.forEach(function(p,i){
  var m=L.circleMarker([p.lat,p.lon],{radius:8,color:'#fff',weight:2,fillColor:colors[p.g],fillOpacity:1}).addTo(map);
- m.bindPopup('<b>'+p.n+'</b><br>'+p.d+'<br><a href="'+p.url+'" target="_blank">mehr Info</a>');
+ m.bindPopup('<b>'+p.n+'</b><br>'+p.d+'<br><a href="'+p.url+'" target="_blank">mehr Info</a> · <a href="geo:'+p.lat+','+p.lon+'?q='+p.lat+','+p.lon+'('+encodeURIComponent(p.n)+')">Navigation</a>');
  markers[i]=m;
  var a=document.createElement('div');
  a.innerHTML='· <a href="#" onclick="event.preventDefault();map.setView(['+p.lat+','+p.lon+'],15);markers['+i+'].openPopup();">'+p.n+'</a> <span style="color:#777">'+p.d+'</span>';
